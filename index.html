@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>CEAC 缴费查询服务</h1>
+        <p>上传报名表 → 自动识别学生 → 批量查询缴费 → 筛选导出 Excel</p>
+      </div>
+      <div class="badge">本地运行 · 不落地保存原始 Excel</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card upload-card">
+      <div class="card-title">
+        <span class="step">1</span>
+        <div>
+          <h2>上传报名表</h2>
+          <p>支持表头在第一行，或第一行标题、第二行表头；自动识别姓名、性别、身份证号码、专业班级、学号。</p>
+        </div>
+      </div>
+
+      <div class="upload-line">
+        <label class="file-picker">
+          <input id="fileInput" type="file" accept=".xlsx">
+          <span id="fileText">选择 Excel 文件（.xlsx）</span>
+        </label>
+        <button id="uploadBtn" class="btn primary">解析报名表</button>
+        <button id="queryBtn" class="btn success" disabled>开始查询缴费</button>
+      </div>
+      <div id="message" class="message muted">请先上传报名表。</div>
+      <div id="progressWrap" class="progress-wrap hidden">
+        <div class="progress-text"><span id="progressText">查询中</span><span id="progressPercent">0%</span></div>
+        <div class="progress"><div id="progressBar" class="progress-bar"></div></div>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat-card"><span>总人数</span><strong id="statTotal">0</strong></div>
+      <div class="stat-card paid"><span>已缴费</span><strong id="statPaid">0</strong></div>
+      <div class="stat-card unpaid"><span>未缴费</span><strong id="statUnpaid">0</strong></div>
+      <div class="stat-card failed"><span>查询失败/无记录</span><strong id="statFailed">0</strong></div>
+      <div class="stat-card amount"><span>已缴金额</span><strong id="statAmount">0.00</strong></div>
+    </section>
+
+    <section class="card">
+      <div class="card-title compact">
+        <span class="step">2</span>
+        <div>
+          <h2>筛选与导出</h2>
+          <p>可按班级、批次、缴费状态筛选，也可以搜索姓名、身份证号码、学号。</p>
+        </div>
+      </div>
+
+      <div class="filters">
+        <label>班级
+          <select id="classFilter"><option value="">全部班级</option></select>
+        </label>
+        <label>状态
+          <select id="statusFilter">
+            <option value="">全部状态</option>
+            <option value="已缴费">已缴费</option>
+            <option value="未缴费">未缴费</option>
+            <option value="未查询到记录">未查询到记录</option>
+            <option value="查询失败">查询失败</option>
+            <option value="待查询">待查询</option>
+          </select>
+        </label>
+        <label>批次
+          <select id="batchFilter"><option value="">全部批次</option></select>
+        </label>
+        <label class="search-box">搜索
+          <input id="keywordInput" type="search" placeholder="姓名 / 身份证 / 学号 / 项目">
+        </label>
+        <label class="checkbox-line">
+          <input id="maskIdCheck" type="checkbox" checked>
+          页面隐藏身份证中间位
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="exportAllBtn" class="btn" disabled>导出全部 Excel</button>
+        <button id="exportFilteredBtn" class="btn" disabled>导出当前筛选结果</button>
+        <span id="tableCount" class="table-count">当前 0 条</span>
+      </div>
+    </section>
+
+    <section class="card table-card">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>姓名</th>
+              <th>性别</th>
+              <th>身份证号码</th>
+              <th>专业班级</th>
+              <th>学号</th>
+              <th>报考项目</th>
+              <th>考试批次</th>
+              <th>金额</th>
+              <th>缴费状态</th>
+              <th>查询时间</th>
+              <th>备注</th>
+            </tr>
+          </thead>
+          <tbody id="resultBody">
+            <tr><td colspan="12" class="empty">暂无数据，请上传报名表。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">建议在校内可信电脑或内网环境运行；查询结果包含身份证等敏感信息，请按学校数据安全要求使用。</footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
